@@ -1,0 +1,118 @@
+:root {
+    --poke-red: #e3350d;      /* Rojo oficial de la marca, más agradable */
+    --poke-blue: #31a7d7;     /* Azul agua para botones secundarios o detalles */
+    --poke-yellow: #eed535;   /* Amarillo para resaltar */
+    --dark-gray: #313131;     /* Para textos y bordes suaves */
+    --bg-light: #f2f2f2;      /* Fondo grisáceo suave */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Gradiente más sutil y moderno */
+    background: linear-gradient(180deg, var(--poke-red) 0%, var(--poke-red) 150px, var(--bg-light) 150px);
+    margin: 0;
+    padding: 20px;
+    color: var(--dark-gray);
+    min-height: 100vh;
+}
+
+/* Contenedor principal */
+.container {
+    width: 95%;
+    max-width: 500px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 30px;
+    /* Bordes más finos y sombras realistas */
+    border: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Título estilizado */
+h1 {
+    color: var(--dark-gray);
+    font-size: 2rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Input moderno */
+input {
+    padding: 12px 20px;
+    width: 70%;
+    border-radius: 25px;
+    border: 2px solid #ddd;
+    outline: none;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: var(--poke-blue);
+}
+
+/* Botón con efecto de elevación */
+button {
+    padding: 12px 25px;
+    background: var(--poke-blue);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 0px #2582a8;
+    margin-left: 5px;
+}
+
+button:hover {
+    background: #2a92ba;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0px #2582a8;
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 0px 0px #2582a8;
+}
+
+/* Tarjeta de resultados */
+.resultado {
+    margin-top: 30px;
+    padding: 20px;
+    background: var(--bg-light);
+    border-radius: 20px;
+    border: 1px solid #eee;
+}
+
+/* Estados */
+.ok { color: #28a745; }
+.error { color: #dc3545; }
+.warning { color: #fd7e14; }
+
+/* Detalle visual superior (La "bisagra" de la Pokedex) */
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: var(--dark-gray);
+}
+
+/* Imagen del Pokémon */
+.pokemon-img {
+    width: 180px;
+    height: 180px;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pokemon-img:hover {
+    transform: scale(1.1) rotate(5deg);
+}

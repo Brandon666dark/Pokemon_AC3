@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéDex - Consumo de API y Manejo de Errores</title>
+    <link rel="stylesheet" href="{% static 'api_app/styles.css' %}">
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <h1>Consulta de Pokémon</h1>
+            <p>Implementación de llamadas HTTP y gestión de respuestas</p>
+        </header>
+
+        <section class="search-section">
+            <form method="POST">
+                {% csrf_token %}
+                <input type="text" name="nombre" placeholder="Ejemplo: pikachu o 25" required>
+                <button type="submit">Buscar</button>
+            </form>
+        </section>
+
+        {% if codigo %}
+        <div class="resultado">
+            <h3>Código de Respuesta HTTP: <strong>{{ codigo }}</strong></h3>
+            <p class="{% if codigo == 200 %}ok{% elif codigo >= 500 %}warning{% else %}error{% endif %}">
+                {{ mensaje }}
+            </p>
+        </div>
+        {% endif %}
+
+        {% if data %}
+        <article class="resultado pokemon-card">
+            <h2>{{ data.name|title }}</h2>
+            <img src="{{ data.sprites.front_default }}" alt="{{ data.name }}" class="pokemon-img">
+            <div class="stats">
+                <p><strong>Altura:</strong> {{ data.height }}</p>
+                <p><strong>Peso:</strong> {{ data.weight }}</p>
+            </div>
+        </article>
+        {% endif %}
+
+        <hr>
+
+        <article class="ensayo">
+            <h2>Análisis del Manejo de Errores en Aplicaciones Web</h2>
+            
+            <section>
+                <h3>Importancia y Riesgos</h3>
+                <p>
+                    El manejo de errores es fundamental para garantizar la estabilidad de los sistemas y la confianza del usuario[cite: 51]. 
+                    Sin una gestión adecuada, las aplicaciones pueden exponer datos sensibles de la infraestructura o mostrar fallos críticos 
+                    incomprensibles que provocan la deserción del usuario[cite: 52]. Un sistema resiliente debe ser capaz de recuperarse de fallos inesperados 
+                    sin interrumpir la experiencia general.
+                </p>
+            </section>
+
+            <section>
+                <h3>Códigos de Respuesta HTTP como Herramientas de Diagnóstico</h3>
+                <p>
+                    Los códigos HTTP permiten identificar rápidamente el origen de un problema. Por ejemplo:
+                </p>
+                <ul>
+                    <li><strong>200 OK:</strong> Indica éxito total en la comunicación y entrega de recursos.</li>
+                    <li><strong>404 Not Found:</strong> Indica un error de cliente donde el recurso solicitado no existe.</li>
+                    <li><strong>500 Internal Server Error:</strong> Refleja un fallo del lado del servidor, ajeno a la entrada del usuario.</li>
+                    <li><strong>401/403:</strong> Señalan problemas de autorización o acceso denegado.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>Reflexión y Experiencia en Django</h3>
+                <p>
+                    Durante esta práctica en Django, se comprobó que el uso de librerías como <code>requests</code> junto con 
+                    las plantillas dinámicas permite capturar excepciones de red y validar estados de respuesta de forma controlada. 
+                    Esta integración asegura que el usuario reciba retroalimentación útil en lugar de errores de servidor genéricos, 
+                    elevando la calidad técnica del producto final.
+                </p>
+            </section>
+        </article>
+    </main>
+
+</body>
+</html>
